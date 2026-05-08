@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Subir Archivos</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .upload-box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input[type="file"] {
+      margin: 20px 0;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #mensaje {
+      margin-top: 15px;
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="upload-box">
+    <h2>Subir Archivo</h2>
+
+    <form id="uploadForm">
+      <input type="file" id="archivo" required />
+      <br>
+      <button type="submit">Subir</button>
+    </form>
+
+    <div id="mensaje"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('uploadForm');
+    const mensaje = document.getElementById('mensaje');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const archivo = document.getElementById('archivo').files[0];
+
+      if (!archivo) {
+        alert('Selecciona un archivo');
+        return;
+      }
+
+      // Simulación de subida
+      mensaje.innerHTML = `Archivo "${archivo.name}" subido correctamente ✅`;
+
+      // Aquí puedes conectar con un servidor usando fetch()
+      /*
+      const formData = new FormData();
+      formData.append('archivo', archivo);
+
+      fetch('/subir', {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+        mensaje.innerHTML = 'Archivo subido correctamente';
+      });
+      */
+    });
+  </script>
+
+</body>
+</html>
